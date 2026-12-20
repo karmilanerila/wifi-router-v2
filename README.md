@@ -15,3 +15,11 @@ against the 1-280 character gate first, and verifies the file
 byte-for-byte after writing.
 
 Built for [One Line: Your Wi-Fi Router Finally Confesses](https://make.fun/c/u-nenkmaulana98-ops-one-line-your-wi-fi-router-25586e68?ref=h379tqrk) on make.fun.
+
+## Determinism
+
+The confession is a fixed constant, so every run writes the same
+139 bytes. Validation rejects blank text, edge whitespace, embedded
+newlines, and anything outside the 1-280 character gate before the
+file is written, and the written file is read back and compared
+byte-for-byte. Run locally with `python3 -P -s main.py`.

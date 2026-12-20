@@ -1,4 +1,8 @@
-"""Wi-Fi Router Confession V2: write one confession line to entry.txt."""
+"""Wi-Fi Router Confession V2.
+
+Writes exactly one confession line to entry.txt in the output folder.
+The line is fixed so every run is deterministic and byte-identical.
+"""
 
 import os
 
@@ -10,13 +14,18 @@ CONFESSION = (
 
 def validate(text):
     # Competition gate: UTF-8 text of 1 to 280 characters, one line.
+    if not isinstance(text, str):
+        raise TypeError("confession must be text")
     if not 1 <= len(text) <= 280:
         raise ValueError("line length outside 1..280 characters")
     if not text.strip():
         raise ValueError("line must not be blank")
+    if text != text.strip():
+        raise ValueError("line must not carry edge whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("line must be a single line")
     text.encode("utf-8")
+    return text
 
 
 def output_path():
